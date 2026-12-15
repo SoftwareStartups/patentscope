@@ -100,3 +100,8 @@ tests/
 - Proper error handling and validation for all tool inputs
 - Clear, descriptive tool names and parameter definitions
 - Comprehensive tool descriptions for AI consumption
+
+## Secrets
+
+- Never put a real credential in code, tests, fixtures or docs. Use an obvious dummy such as `00000000-0000-4000-8000-000000000000` or `test-api-key`.
+- Pre-commit runs gitleaks and `scripts/check-env-secrets.sh`, which blocks any value from the local `.env`. CI runs gitleaks over the full history. Do not bypass with `--no-verify`.
